@@ -1,0 +1,602 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Tambah Karyawan Baru — Kerja Pagi HRIS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#004541',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#115E59',
+        'light-on-primary-container': '#91D5CE',
+        'light-secondary': '#4B6360',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CDE8E4',
+        'light-on-secondary-container': '#516966',
+        'light-tertiary': '#5F3100',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#814400',
+        'light-on-tertiary-container': '#FFBA82',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF8',
+        'light-on-background': '#191C1C',
+        'light-surface': '#F8FAF8',
+        'light-surface-dim': '#D8DAD9',
+        'light-surface-bright': '#F8FAF8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F3',
+        'light-surface-container': '#ECEEED',
+        'light-surface-container-high': '#E6E9E7',
+        'light-surface-container-highest': '#E1E3E2',
+        'light-on-surface': '#191C1C',
+        'light-surface-variant': '#DAE5E2',
+        'light-on-surface-variant': '#3F4947',
+        'light-outline': '#6F7977',
+        'light-outline-variant': '#BEC9C7',
+        'light-inverse-surface': '#2E3130',
+        'light-inverse-on-surface': '#EFF1F0',
+        'light-inverse-primary': '#8FD3CC',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#8FD3CC',
+        'dark-on-primary': '#003734',
+        'dark-primary-container': '#115E59',
+        'dark-on-primary-container': '#91D5CE',
+        'dark-secondary': '#B1CCC8',
+        'dark-on-secondary': '#1D3532',
+        'dark-secondary-container': '#334B49',
+        'dark-on-secondary-container': '#A0BAB7',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#814400',
+        'dark-on-tertiary-container': '#FFBA82',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111414',
+        'dark-on-background': '#E1E3E2',
+        'dark-surface': '#111414',
+        'dark-surface-dim': '#111414',
+        'dark-surface-bright': '#363A39',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#191C1C',
+        'dark-surface-container': '#1D2020',
+        'dark-surface-container-high': '#272B2A',
+        'dark-surface-container-highest': '#323535',
+        'dark-on-surface': '#E1E3E2',
+        'dark-surface-variant': '#3F4947',
+        'dark-on-surface-variant': '#BEC9C7',
+        'dark-outline': '#899391',
+        'dark-outline-variant': '#3F4947',
+        'dark-inverse-surface': '#E1E3E2',
+        'dark-inverse-on-surface': '#2E3130',
+        'dark-inverse-primary': '#216963',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col md:flex-row bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar Rail (Identical Shell) -->
+    <aside class="w-full md:w-60 shrink-0 bg-light-surface-container-lowest border-b md:border-b-0 md:border-r border-light-outline-variant/60 flex flex-col justify-between p-gutter-md md:min-h-[1024px]" data-stitch-vh="md:min-h-[1024px]===md:min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-sm px-2 pt-1">
+          <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">workspaces</span>
+          </div>
+          <div class="min-w-0">
+            <p class="font-headline text-title-lg text-light-on-surface leading-tight" data-design-text-token="title-lg">Kerja Pagi</p>
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">HRIS Studio</p>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Navigasi Utama" class="flex flex-col gap-1">
+          <a href="../dashboard-hr/DashboardHR.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard HR</span>
+            </span>
+          </a>
+
+          <a href="../direktori-karyawan/DirektoriKaryawan.html" aria-current="page" class="flex items-center justify-between px-3.5 py-2.5 rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">badge</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Direktori</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-primary tabular-nums" data-design-text-token="mono-sm">0</span>
+          </a>
+
+          <a href="../rekap-absensi/RekapAbsensiBulanan.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_available</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Absensi &amp; Cuti</span>
+            </span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">0</span>
+            </span>
+          </a>
+
+          <a href="../penggajian/PenggajianSlipGaji.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Penggajian</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: HR Admin Profile -->
+      <div class="hidden md:flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant/50">
+        <a href="../pengaturan/PengaturanPerusahaan.html" class="flex items-center gap-gutter-sm px-3.5 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Pengaturan</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm p-2 rounded-lg bg-light-surface-container-low">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlTEbq6pR7bDm_ESf8Ag9WgfjqPRhCYolP5A_aVlX93roZ82uWzqZCHOOGRqegagwwUFHuYByX3b22fCw9Xc_ARPlmOC5Rb0zJW1PXhlx2jbcpKTkMYJ4AuT6EDjYZDxGktYKBQaySAT2FY1baDA7GuMm5VA9cz_HlfnHWjaAjYRvzGG8B-CWhMF7YjTfz43W0IOwpKFjEe_udkbSXkIiQIlT7CDvjKWbIId_ZDYvM0ALkzPhDm7roLg" alt="Admin HRIS" class="w-9 h-9 rounded-full object-cover shrink-0">
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Admin HRIS</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">Super Admin</p>
+          </div>
+        </div>
+        <a href="../login-admin/LoginAdmin.html" class="flex items-center gap-gutter-sm px-3.5 py-2 rounded-full text-light-error hover:bg-light-error-container/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Keluar</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Contextual Header -->
+      <header class="bg-light-surface-container-lowest/90 border-b border-light-outline-variant/60 px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../direktori-karyawan/DirektoriKaryawan.html" aria-label="Kembali ke Direktori" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant/70 text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div>
+            <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Tambah Karyawan Baru</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Direktori Karyawan · NIP berikutnya: RK-001</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="p-gutter-lg flex-1">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
+
+          <!-- Left 2/3: New Employee Form -->
+          <form id="new-emp-form" class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-gutter-lg flex flex-col gap-gutter-lg shadow-sm">
+
+            <div id="emp-saved-banner" class="hidden rounded-md bg-success-container text-on-success-container p-gutter-md flex items-center gap-gutter-sm" role="status">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+              <p class="font-body text-body-md" data-design-text-token="body-md">Data karyawan baru berhasil disimpan dengan NIP RK-001.</p>
+            </div>
+
+            <!-- Section 1: Data Pribadi -->
+            <section class="flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">1. Identitas Karyawan</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div>
+                  <label for="emp-name" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Nama Lengkap</label>
+                  <input id="emp-name" type="text" placeholder="Contoh: Tari Kartika" required class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md px-3.5 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+                </div>
+
+                <div>
+                  <label for="emp-email" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Email Kantor</label>
+                  <input id="emp-email" type="email" placeholder="nama@kerjapagi.id" required class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md px-3.5 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+                </div>
+
+                <div>
+                  <label for="emp-phone" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Nomor Telepon</label>
+                  <input id="emp-phone" type="tel" placeholder="+62 812-3456-7890" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-mono text-mono-md px-3.5 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+                </div>
+
+                <div>
+                  <label for="emp-nik" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">NIK (e-KTP)</label>
+                  <input id="emp-nik" type="text" placeholder="16 digit NIK" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-mono text-mono-md px-3.5 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+                </div>
+              </div>
+            </section>
+
+            <!-- Section 2: Penempatan & Kontrak -->
+            <section class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant/40">
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">2. Penempatan &amp; Kontrak</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div>
+                  <label for="emp-dept" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Departemen</label>
+                  <select id="emp-dept" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md px-3.5 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+                    <option value="Engineering">Engineering</option>
+                    <option value="Produk">Produk &amp; Desain</option>
+                    <option value="Operasional">Operasional &amp; HR</option>
+                    <option value="Pemasaran">Pemasaran</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="emp-role" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Jabatan</label>
+                  <input id="emp-role" type="text" placeholder="Contoh: UI/UX Researcher" required class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md px-3.5 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+                </div>
+
+                <div>
+                  <label for="emp-status" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Status Kepegawaian</label>
+                  <select id="emp-status" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md px-3.5 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+                    <option value="PKWTT">Karyawan Tetap (PKWTT)</option>
+                    <option value="PKWT">Karyawan Kontrak (PKWT)</option>
+                    <option value="Probation">Masa Percobaan (Probation)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="emp-join" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Tanggal Bergabung</label>
+                  <input id="emp-join" type="date" value="2026-12-07" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-mono-md px-3.5 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+                </div>
+
+                <div>
+                  <label for="emp-contract-duration" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Durasi Kontrak</label>
+                  <select id="emp-contract-duration" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md px-3.5 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+                    <option value="unlimited">Tidak Terbatas (Tetap)</option>
+                    <option value="3">3 Bulan</option>
+                    <option value="6">6 Bulan</option>
+                    <option value="12">1 Tahun</option>
+                    <option value="24">2 Tahun</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="emp-contract-end" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Tanggal Berakhir Kontrak</label>
+                  <input id="emp-contract-end" type="date" disabled class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface disabled:opacity-50 font-mono text-mono-md px-3.5 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+                </div>
+
+                <div class="sm:col-span-2">
+                  <label for="emp-access-level" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Hak Akses &amp; Portal Login</label>
+                  <select id="emp-access-level" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md px-3.5 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+                    <option value="staf" selected>Staf — Aplikasi Karyawan (Mobile)</option>
+                    <option value="manager">Manager — Portal Admin HRIS</option>
+                    <option value="super_admin">Super Admin — Portal Admin HRIS (Akses Penuh)</option>
+                  </select>
+                  <p id="emp-access-hint" class="font-body text-body-sm text-light-on-surface-variant mt-1.5" data-design-text-token="body-sm">Hanya dapat masuk melalui Login Karyawan (Mobile). Tidak memiliki akses ke Portal Admin HRIS.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Section 3: Penggajian & Bank -->
+            <section class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant/40">
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">3. Penggajian &amp; Rekening</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div>
+                  <label for="emp-pay-scheme" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Skema Perhitungan Gaji</label>
+                  <select id="emp-pay-scheme" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md px-3.5 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+                    <option value="bulanan" selected>Gaji Pokok (Bulanan)</option>
+                    <option value="harian">Nominal Harian (Per Hari Hadir)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label id="emp-salary-label" for="emp-salary" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Gaji Pokok (Rp / bulan)</label>
+                  <input id="emp-salary" type="text" value placeholder="Contoh: 11.000.000" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-mono text-mono-md px-3.5 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+                </div>
+
+                <div>
+                  <label for="emp-bank" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Bank Payroll</label>
+                  <select id="emp-bank" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md px-3.5 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+                    <option value="BCA">BCA</option>
+                    <option value="Mandiri">Bank Mandiri</option>
+                    <option value="BNI">BNI</option>
+                    <option value="BRI">BRI</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="emp-acc" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Nomor Rekening</label>
+                  <input id="emp-acc" type="text" placeholder="Contoh: 5420118920" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-mono text-mono-md px-3.5 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-1">
+                <div>
+                  <label for="emp-bpjs-opt" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Kepesertaan BPJS</label>
+                  <select id="emp-bpjs-opt" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md px-3.5 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+                    <option value="tidak" selected>Tidak</option>
+                    <option value="ya">Ya (Potong Gaji)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="emp-pph-opt" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Pemotongan PPh 21</label>
+                  <select id="emp-pph-opt" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md px-3.5 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+                    <option value="tidak" selected>Tidak</option>
+                    <option value="ya">Ya (Potong Gaji)</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+
+            <!-- Form Footer -->
+            <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant/40">
+              <a href="../direktori-karyawan/DirektoriKaryawan.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Batal</span>
+              </a>
+
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:ring-offset-2 transition-colors duration-state-change cursor-pointer">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Simpan Karyawan Baru</span>
+              </button>
+            </footer>
+          </form>
+
+          <!-- Right 1/3: Onboarding Checklist -->
+          <aside class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-gutter-md flex flex-col gap-gutter-md shadow-sm">
+            <header>
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Checklist Onboarding</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Otomatis disiapkan setelah profil tersimpan.</p>
+            </header>
+
+            <ul class="flex flex-col gap-gutter-sm">
+              <li class="flex items-start gap-gutter-sm p-3 rounded-md bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-light-primary text-[18px] mt-0.5 shrink-0" aria-hidden="true">mail</span>
+                <div>
+                  <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Undangan Portal Karyawan</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Kirim tautan aktivasi akun HRIS</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-gutter-sm p-3 rounded-md bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-light-primary text-[18px] mt-0.5 shrink-0" aria-hidden="true">description</span>
+                <div>
+                  <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Draf Perjanjian Kerja</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Siap ditandatangani secara digital</p>
+                </div>
+              </li>
+              <li id="onboarding-bpjs" class="flex items-start gap-gutter-sm p-3 rounded-md bg-light-surface-container-low border border-dashed border-light-outline-variant/70 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-light-on-surface-variant text-[18px] mt-0.5 shrink-0" aria-hidden="true">health_and_safety</span>
+                <div>
+                  <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Pendaftaran BPJS &amp; Pajak</p>
+                  <p id="onboarding-bpjs-desc" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">BPJS: Tidak · PPh 21: Tidak</p>
+                </div>
+              </li>
+            </ul>
+          </aside>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('new-emp-form');
+      const banner = document.getElementById('emp-saved-banner');
+      const statusEl = document.getElementById('emp-status');
+      const joinEl = document.getElementById('emp-join');
+      const durEl = document.getElementById('emp-contract-duration');
+      const endEl = document.getElementById('emp-contract-end');
+
+      function syncContract() {
+        if (!statusEl || !durEl || !endEl || !joinEl) return;
+        const isPermanent = statusEl.value === 'PKWTT';
+        if (isPermanent) {
+          durEl.value = 'unlimited';
+          endEl.value = '';
+          endEl.disabled = true;
+          return;
+        }
+        if (durEl.value === 'unlimited') {
+          durEl.value = statusEl.value === 'Probation' ? '3' : '12';
+        }
+        endEl.disabled = false;
+        const months = parseInt(durEl.value, 10);
+        if (!isNaN(months) && joinEl.value) {
+          const d = new Date(joinEl.value + 'T00:00:00');
+          d.setMonth(d.getMonth() + months);
+          d.setDate(d.getDate() - 1);
+          endEl.value = d.toISOString().slice(0, 10);
+        }
+      }
+
+      if (statusEl && durEl && joinEl) {
+        statusEl.addEventListener('change', syncContract);
+        durEl.addEventListener('change', () => {
+          if (durEl.value === 'unlimited') {
+            statusEl.value = 'PKWTT';
+          } else if (statusEl.value === 'PKWTT') {
+            statusEl.value = 'PKWT';
+          }
+          syncContract();
+        });
+        joinEl.addEventListener('change', syncContract);
+      }
+
+      const deptEl = document.getElementById('emp-dept');
+      const paySchemeEl = document.getElementById('emp-pay-scheme');
+      const salaryLabelEl = document.getElementById('emp-salary-label');
+      const salaryEl = document.getElementById('emp-salary');
+      const overtimeRateEl = document.getElementById('emp-overtime-rate');
+
+      const divisionDefaults = {
+        Engineering: { scheme: 'bulanan', salary: '15.000.000', overtime: '150.000' },
+        Produk: { scheme: 'bulanan', salary: '12.500.000', overtime: '125.000' },
+        Operasional: { scheme: 'harian', salary: '425.000', overtime: '100.000' },
+        Pemasaran: { scheme: 'harian', salary: '500.000', overtime: '100.000' },
+      };
+
+      function applySchemeLabel(scheme, customSalary) {
+        if (!salaryLabelEl || !salaryEl) return;
+        if (scheme === 'harian') {
+          salaryLabelEl.textContent = 'Nominal Harian (Rp / hari)';
+          salaryEl.value = customSalary || '425.000';
+          salaryEl.placeholder = 'Contoh: 425.000';
+        } else {
+          salaryLabelEl.textContent = 'Gaji Pokok (Rp / bulan)';
+          salaryEl.value = customSalary || '15.000.000';
+          salaryEl.placeholder = 'Contoh: 15.000.000';
+        }
+      }
+
+      if (deptEl && paySchemeEl) {
+        deptEl.addEventListener('change', () => {
+          const def = divisionDefaults[deptEl.value];
+          if (!def) return;
+          paySchemeEl.value = def.scheme;
+          applySchemeLabel(def.scheme, def.salary);
+          if (overtimeRateEl) overtimeRateEl.value = def.overtime;
+        });
+      }
+
+      if (paySchemeEl) {
+        paySchemeEl.addEventListener('change', () => {
+          applySchemeLabel(paySchemeEl.value);
+        });
+      }
+
+      const bpjsOptEl = document.getElementById('emp-bpjs-opt');
+      const pphOptEl = document.getElementById('emp-pph-opt');
+      const onboardingBpjsEl = document.getElementById('onboarding-bpjs');
+      const onboardingBpjsDescEl = document.getElementById('onboarding-bpjs-desc');
+
+      function syncTaxAndBpjs() {
+        const useBpjs = bpjsOptEl && bpjsOptEl.value === 'ya';
+        const usePph = pphOptEl && pphOptEl.value === 'ya';
+        const active = useBpjs || usePph;
+        if (onboardingBpjsEl) {
+          onboardingBpjsEl.classList.toggle('border-dashed', !active);
+          onboardingBpjsEl.classList.toggle('border-light-outline-variant/70', !active);
+          onboardingBpjsEl.classList.toggle('border-light-primary/30', active);
+          const icon = onboardingBpjsEl.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.classList.toggle('text-light-primary', active);
+            icon.classList.toggle('text-light-on-surface-variant', !active);
+          }
+        }
+        if (onboardingBpjsDescEl) {
+          const bpjsText = useBpjs ? 'BPJS: Aktif' : 'BPJS: Tidak';
+          const pphText = usePph ? 'PPh 21: Aktif' : 'PPh 21: Tidak';
+          onboardingBpjsDescEl.textContent = `${bpjsText} · ${pphText}`;
+        }
+      }
+
+      if (bpjsOptEl) bpjsOptEl.addEventListener('change', syncTaxAndBpjs);
+      if (pphOptEl) pphOptEl.addEventListener('change', syncTaxAndBpjs);
+
+      const accessEl = document.getElementById('emp-access-level');
+      const accessHintEl = document.getElementById('emp-access-hint');
+      if (accessEl && accessHintEl) {
+        const hints = {
+          staf: 'Hanya dapat masuk melalui Login Karyawan (Mobile). Tidak memiliki akses ke Portal Admin HRIS.',
+          manager: 'Dapat masuk ke Portal Admin HRIS, namun Pengaturan Perusahaan & Edit Jam Masuk terkunci.',
+          super_admin: 'Memiliki akses penuh ke Portal Admin HRIS termasuk Pengaturan Perusahaan & Edit Jam Masuk.'
+        };
+        accessEl.addEventListener('change', () => {
+          accessHintEl.textContent = hints[accessEl.value] || hints.staf;
+        });
+      }
+
+      if (form && banner) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          banner.classList.remove('hidden');
+          banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
