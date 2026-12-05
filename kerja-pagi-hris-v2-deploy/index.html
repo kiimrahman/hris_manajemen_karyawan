@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kerja Pagi HRIS — daftar layar</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap">
+  <style>
+    :root {
+      --bg: #F8FAF8;
+      --card: #FFFFFF;
+      --text: #191C1C;
+      --muted: #3F4947;
+      --line: #BEC9C7;
+      --primary: #004541;
+      --on-primary: #FFFFFF;
+      --hover: #F2F4F3;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111414;
+        --card: #191C1C;
+        --text: #E1E3E2;
+        --muted: #BEC9C7;
+        --line: #3F4947;
+        --primary: #8FD3CC;
+        --on-primary: #003734;
+        --hover: #1D2020;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+    body {
+      margin: 0;
+      padding: calc(32px + env(safe-area-inset-top, 0px)) 24px calc(32px + env(safe-area-inset-bottom, 0px));
+      background: var(--bg);
+      color: var(--text);
+      font: 400 15px/1.5 "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    main { max-width: 880px; margin: 0 auto; }
+    h1, h2 { font-family: "Plus Jakarta Sans", "Instrument Sans", system-ui, sans-serif; margin: 0; }
+    h1 { font-size: 28px; line-height: 34px; letter-spacing: -0.25px; font-weight: 700; }
+    h2 { font-size: 18px; line-height: 24px; font-weight: 600; }
+    .lead { margin: 8px 0 24px; color: var(--muted); max-width: 60ch; }
+    .start {
+      display: inline-block;
+      margin-bottom: 32px;
+      padding: 10px 20px;
+      border-radius: 9999px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    section { margin-bottom: 32px; }
+    section p { margin: 4px 0 12px; color: var(--muted); font-size: 14px; }
+    ul { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--card); overflow: hidden; }
+    li + li { border-top: 1px solid var(--line); }
+    li a {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      color: inherit;
+      text-decoration: none;
+      transition: background-color 120ms ease-out;
+    }
+    li a:hover { background: var(--hover); }
+    li a:focus-visible, .start:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .name { font-weight: 600; }
+    .desc { color: var(--muted); font-size: 14px; text-align: right; }
+    @media (max-width: 560px) {
+      li a { flex-direction: column; gap: 2px; }
+      .desc { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) { li a { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Kerja Pagi HRIS</h1>
+    <p class="lead">16 layar prototipe: 10 untuk portal admin dan 6 untuk aplikasi karyawan. Mulai dari login, atau langsung buka layar yang ingin ditinjau.</p>
+    <a class="start" href="login-admin/LoginAdmin.html">Mulai dari login admin</a>
+
+    <section>
+      <h2>Portal admin</h2>
+      <p>Dirancang untuk layar desktop.</p>
+      <ul>
+        <li><a href="login-admin/LoginAdmin.html"><span class="name">Login admin</span><span class="desc">Masuk untuk Super Admin dan Manager</span></a></li>
+        <li><a href="dashboard-hr/DashboardHR.html"><span class="name">Dashboard HR</span><span class="desc">Kehadiran, antrean persetujuan, kontrak</span></a></li>
+        <li><a href="direktori-karyawan/DirektoriKaryawan.html"><span class="name">Direktori karyawan</span><span class="desc">Daftar, filter, dan pencarian</span></a></li>
+        <li><a href="detail-profil-karyawan/DetailProfilKaryawan.html"><span class="name">Detail profil & kontrak</span><span class="desc">Data pribadi, kontrak, riwayat</span></a></li>
+        <li><a href="tambah-karyawan/FormTambahKaryawan.html"><span class="name">Tambah karyawan</span><span class="desc">Identitas, penempatan, penggajian</span></a></li>
+        <li><a href="rekap-absensi/RekapAbsensiBulanan.html"><span class="name">Rekap absensi bulanan</span><span class="desc">Ringkasan per karyawan</span></a></li>
+        <li><a href="riwayat-absensi/RiwayatAbsensi.html"><span class="name">Riwayat absensi</span><span class="desc">Catatan harian dan log audit</span></a></li>
+        <li><a href="pengajuan-cuti/FormPengajuanCuti.html"><span class="name">Pengajuan cuti & izin</span><span class="desc">Cuti, izin, dan lembur</span></a></li>
+        <li><a href="penggajian/PenggajianSlipGaji.html"><span class="name">Penggajian & slip gaji</span><span class="desc">Rincian gaji dan kasbon</span></a></li>
+        <li><a href="pengaturan/PengaturanPerusahaan.html"><span class="name">Pengaturan perusahaan</span><span class="desc">Shift, kebijakan, struktur gaji</span></a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Aplikasi karyawan</h2>
+      <p>Dirancang untuk layar ponsel. Paling pas dilihat dengan lebar jendela sekitar 390 px.</p>
+      <ul>
+        <li><a href="login-karyawan-mobile/LoginKaryawanMobile.html"><span class="name">Login karyawan</span><span class="desc">NIP atau email kantor</span></a></li>
+        <li><a href="akses-karyawan-mobile/AksesKaryawanMobile.html"><span class="name">Beranda & absen</span><span class="desc">Absen masuk dan pulang</span></a></li>
+        <li><a href="pengajuan-cuti-mobile/PengajuanCutiMobile.html"><span class="name">Pengajuan cuti</span><span class="desc">Cuti, izin, dan lembur</span></a></li>
+        <li><a href="riwayat-absensi-mobile/RiwayatAbsensiMobile.html"><span class="name">Riwayat absensi</span><span class="desc">Catatan harian saya</span></a></li>
+        <li><a href="slip-gaji-mobile/SlipGajiMobile.html"><span class="name">Slip gaji</span><span class="desc">Pendapatan dan potongan</span></a></li>
+        <li><a href="profil-karyawan-mobile/ProfilKaryawanMobile.html"><span class="name">Profil & kontrak</span><span class="desc">Data pribadi dan masa kontrak</span></a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
